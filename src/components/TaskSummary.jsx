@@ -1,9 +1,9 @@
 export default function TaskSummary({ total, selesai, belumSelesai }) {
   return (
     <section className="mb-4">
-      <h1 className="h4 mb-2">Dashboard TugasKu</h1>
+      <h1 className="h4 mb-2">Dashboard</h1>
       <p className="text-muted mb-3">
-        Ringkasan singkat daftar tugas harian pada aplikasi TugasKu.
+        Ringkasan daftar tugas harian.
       </p>
 
       <div className="row g-3">

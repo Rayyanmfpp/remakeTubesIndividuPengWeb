@@ -1,78 +1,66 @@
-# TugasKu — Aplikasi Manajemen Tugas Sederhana
+# TugasKu
 
-## Deskripsi Proyek
-**TugasKu** adalah aplikasi manajemen tugas harian (*to-do list*) sederhana dengan entitas utama **Tugas** (`id`, `judul`, `tenggat`, `status`) yang dikembangkan bertahap menggunakan **React** dan **Bootstrap 5**.
+Aplikasi catatan tugas harian sederhana menggunakan React, Bootstrap 5, NestJS, dan PostgreSQL.
 
-## Struktur Komponen (Tugas 6 — React Dasar)
-Seluruh tampilan dipecah menjadi 5 komponen terpisah di `src/components/`:
-- `Navbar.jsx` — Header/navigasi responsif (`title`, `activePage`, `onNavigate`).
-- `TaskSummary.jsx` — Ringkasan jumlah data tugas (`total`, `selesai`, `belumSelesai`).
-- `TaskForm.jsx` — Form tambah data (*controlled component*) dengan tombol **Tambah** (`onAddTask`).
-- `TaskList.jsx` — Daftar tugas menggunakan `.map()` dengan `key` unik serta *conditional rendering* `"Belum ada data Tugas"` saat daftar kosong (`tasks`, `onToggleStatus`, `onDeleteTask`).
-- `TaskCard.jsx` — Kartu untuk tiap item tugas (`task`, `onToggleStatus`, `onDeleteTask`).
+## Frontend
+Komponen di `src/components/`:
+- `Navbar.jsx`: navigasi atas responsif
+- `TaskSummary.jsx`: ringkasan jumlah tugas
+- `TaskForm.jsx`: form tambah tugas
+- `TaskList.jsx`: daftar tugas dan tampilan kosong
+- `TaskCard.jsx`: kartu per item tugas
 
-Daftar tugas disimpan sebagai `state` (array) di `src/App.jsx` dan dikirim ke komponen anak melalui `props`.
+State daftar tugas disimpan di `src/App.jsx`.
 
-## Kerangka Halaman (Tugas 4 — Bootstrap)
-- **Dashboard (`#dashboard`)**: Halaman utama dengan layout grid Bootstrap (`container`, `row`, `col-12 col-md-4`) untuk menampilkan ringkasan jumlah total tugas, tugas selesai, dan tugas belum selesai.
-- **Daftar Tugas (`#daftar`)**: Halaman berisi tabel data tugas (`table-responsive`, `table`) menggunakan data statis.
-- **Tambah Tugas (`#tambah`)**: Halaman form untuk menambahkan tugas baru (Nama Tugas, Tenggat, dan Status).
-- **Navigasi Responsif**: Navbar Bootstrap (`navbar-expand-md`) yang menampilkan menu horizontal di layar desktop dan berubah menjadi tombol menu (*hamburger*) di layar mobile.
-
-## Alasan Pemilihan Bootstrap
-Proyek **TugasKu** merupakan aplikasi CRUD sederhana yang berfokus pada fungsionalitas inti seperti dashboard ringkasan, tabel data, dan form input. **Bootstrap 5** dipilih karena menyediakan sistem grid responsif (`container`, `row`, `col`) serta komponen UI siap pakai (navbar, card, table, form, badge) yang langsung konsisten di berbagai ukuran layar, sehingga pembangunan kerangka antarmuka menjadi lebih cepat dan rapi untuk proyek fullstack bertahap.
-
-## Cara Menjalankan
+Jalankan frontend:
 ```bash
 npm install
 npm run dev
 ```
 
-## Screenshot Tampilan — Tugas 6 (React Dasar)
+## Backend (NestJS + PostgreSQL)
+Folder `backend/` berisi endpoint `GET http://localhost:3000/tasks` yang terhubung ke PostgreSQL lokal (`dailyTaskNote_db`).
 
-### 1. Menjalankan `npm run dev` (`localhost:5173`)
-![npm run dev Week 6](screenshoot/npm-run-dev%20%28week6%29.png)
+Alur komponen backend:
+1. `main.ts` menjalankan aplikasi dari `AppModule` di port 3000.
+2. `AppModule` mengimpor `TasksModule`.
+3. `TasksModule` menghubungkan `DatabaseModule`, `TasksController`, dan `TasksService`.
+4. `TasksController` menerima request `GET /tasks` dan memanggil `TasksService.findAll()`.
+5. `TasksService` menjalankan query `SELECT` ke tabel `tasks` lewat `DatabaseService`.
+6. `DatabaseService` mengelola koneksi `pg` ke PostgreSQL sesuai setting di `backend/.env`.
 
-### 2. Tampilan Akhir Aplikasi (`localhost:5173`)
-![Tampilan Akhir Week 6](screenshoot/tampilan-akhir%20%28week6%29.png)
+Jalankan backend:
+```bash
+cd backend
+npm install
+npm run start:dev
+```
 
-### 3. Interaktivitas Form Tambah Tugas
-![Tambah Data Week 6](screenshoot/tambah-data%20%28week6%29.png)
+## Alasan Memilih Bootstrap
+Bootstrap dipakai karena sudah ada grid (`container`, `row`, `col`) dan komponen standar seperti navbar, card, form, dan table, jadi lebih cepat bikin tampilan responsif untuk aplikasi catatan sederhana.
 
-### 4. Conditional Rendering Saat Daftar Kosong
-![Daftar Kosong Week 6](screenshoot/daftar-kosong%20%28week6%29.png)
+## Screenshot
 
-### 5. Kode Komponen (`src/components/`)
-- `Navbar.jsx`
-![Kode Navbar Week 6](screenshoot/kode-navbar%20%28week6%29.png)
-- `TaskSummary.jsx`
-![Kode TaskSummary Week 6](screenshoot/kode-tasksummary%20%28week6%29.png)
-- `TaskForm.jsx`
-![Kode TaskForm Week 6](screenshoot/kode-taskform%20%28week6%29.png)
-- `TaskList.jsx`
-![Kode TaskList Week 6](screenshoot/kode-tasklist%20%28week6%29.png)
-- `TaskCard.jsx`
-![Kode TaskCard Week 6](screenshoot/kode-taskcard%20%28week6%29.png)
+### Week 9
+Request `GET http://localhost:3000/tasks` lewat Postman menghasilkan status `200 OK` dan menampilkan 3 data dari tabel `tasks` di PostgreSQL (`dailyTaskNote_db`) dalam format JSON.
 
-## Screenshot Tampilan — Tugas 4 (Desktop & Mobile)
+![Postman GET Tasks](screenshoot/postman-get-tasks%20%28week9%29.png)
 
-### 1. Halaman Dashboard
-**Desktop**
+### Week 6
+![npm run dev](screenshoot/npm-run-dev%20%28week6%29.png)
+![Tampilan Akhir](screenshoot/tampilan-akhir%20%28week6%29.png)
+![Tambah Data](screenshoot/tambah-data%20%28week6%29.png)
+![Daftar Kosong](screenshoot/daftar-kosong%20%28week6%29.png)
+![Kode Navbar](screenshoot/kode-navbar%20%28week6%29.png)
+![Kode TaskSummary](screenshoot/kode-tasksummary%20%28week6%29.png)
+![Kode TaskForm](screenshoot/kode-taskform%20%28week6%29.png)
+![Kode TaskList](screenshoot/kode-tasklist%20%28week6%29.png)
+![Kode TaskCard](screenshoot/kode-taskcard%20%28week6%29.png)
+
+### Week 4
 ![Dashboard Desktop](screenshoot/desktop-dashboard%20%28week4%29.png)
-
-**Mobile**
 ![Dashboard Mobile](screenshoot/mobile-dashboard%20%28week4%29.png)
-
-### 2. Halaman Daftar Tugas (Tabel Data)
-**Desktop**
 ![Daftar Tugas Desktop](screenshoot/desktop-daftar%20%28week4%29.png)
-
-**Mobile**
 ![Daftar Tugas Mobile](screenshoot/mobile-daftar%20%28week4%29.png)
-
-### 3. Halaman Tambah Tugas (Form)
-**Desktop**
 ![Tambah Tugas Desktop](screenshoot/desktop-tambah%20%28week4%29.png)
-
-**Mobile**
 ![Tambah Tugas Mobile](screenshoot/mobile-tambah%20%28week4%29.png)
