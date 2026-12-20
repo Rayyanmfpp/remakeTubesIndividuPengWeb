@@ -1,30 +1,42 @@
-# TugasKu
+# TugasKu — Aplikasi Manajemen Tugas Sederhana
 
-Aplikasi catatan tugas harian sederhana.
+## Deskripsi Proyek
+**TugasKu** adalah aplikasi manajemen tugas harian (*to-do list*) sederhana yang dirancang untuk mencatat, memantau ringkasan status, dan menambahkan daftar tugas. Pada tahap ini (Tugas 4), proyek masih berupa kerangka tampilan (*frontend skeleton*) menggunakan **React** dan **Bootstrap 5** tanpa koneksi ke backend maupun database.
 
-## Week 3 (CSS Native)
-Menambahkan external stylesheet `style.css` untuk ketiga halaman (`index.html`, `tambah.html`, `detail.html`):
-- Font (`font-family`, `font-size`, `font-weight`)
-- Styling list menu navigasi (`ul`)
-- Alignment teks (`text-align`)
-- Warna tema konsisten (`background-color`, `color`)
-- Pengelompokan dengan `div` dan `span`
-- Responsive dasar pakai `@media (max-width: 640px)` agar navigasi berubah dari horizontal ke vertikal di layar mobile
+## Kerangka Halaman
+- **Dashboard (`#dashboard`)**: Halaman utama dengan layout grid Bootstrap (`container`, `row`, `col-12 col-md-4`) untuk menampilkan ringkasan jumlah total tugas, tugas selesai, dan tugas belum selesai.
+- **Daftar Tugas (`#daftar`)**: Halaman berisi tabel data tugas (`table-responsive`, `table`) menggunakan data statis.
+- **Tambah Tugas (`#tambah`)**: Halaman form untuk menambahkan tugas baru (Nama Tugas, Tenggat, dan Status).
+- **Navigasi Responsif**: Navbar Bootstrap (`navbar-expand-md`) yang menampilkan menu horizontal di layar desktop dan berubah menjadi tombol menu (*hamburger*) di layar mobile.
 
-## Week 2 (HTML)
-Struktur HTML murni tanpa CSS dengan 3 halaman (`index.html`, `tambah.html`, `detail.html`) menggunakan elemen semantic HTML5 (`header`, `nav`, `main`, `article`, `footer`), `alt` pada gambar, dan `label` (`for`/`id`).
+## Alasan Pemilihan Bootstrap
+Proyek **TugasKu** merupakan aplikasi CRUD sederhana yang berfokus pada fungsionalitas inti seperti dashboard ringkasan, tabel data, dan form input. **Bootstrap 5** dipilih karena menyediakan sistem grid responsif (`container`, `row`, `col`) serta komponen UI siap pakai (navbar, card, table, form, badge) yang langsung konsisten di berbagai ukuran layar, sehingga pembangunan kerangka antarmuka menjadi lebih cepat dan rapi untuk proyek fullstack bertahap.
 
-## Screenshot
+## Cara Menjalankan
+```bash
+npm install
+npm run dev
+```
 
-### Week 3 (Desktop & Mobile)
-![Daftar Desktop](screenshoot/desktop-daftar%20%28week3%29.png)
-![Daftar Mobile](screenshoot/mobile-daftar%20%28week3%29.png)
-![Tambah Desktop](screenshoot/desktop-tambah%20%28week3%29.png)
-![Tambah Mobile](screenshoot/mobile-tambah%20%28week3%29.png)
-![Detail Desktop](screenshoot/desktop-detail%20%28week3%29.png)
-![Detail Mobile](screenshoot/mobile-detail%20%28week3%29.png)
+## Screenshot Tampilan (Desktop & Mobile)
 
-### Week 2
-![Daftar Tugas](screenshoot/daftar%20%28week2%29.png)
-![Tambah Tugas](screenshoot/tambah%20%28week2%29.png)
-![Detail Tugas](screenshoot/detail%20%28week2%29.png)
+### 1. Halaman Dashboard
+**Desktop**
+![Dashboard Desktop](screenshoot/desktop-dashboard%20%28week4%29.png)
+
+**Mobile**
+![Dashboard Mobile](screenshoot/mobile-dashboard%20%28week4%29.png)
+
+### 2. Halaman Daftar Tugas (Tabel Data)
+**Desktop**
+![Daftar Tugas Desktop](screenshoot/desktop-daftar%20%28week4%29.png)
+
+**Mobile**
+![Daftar Tugas Mobile](screenshoot/mobile-daftar%20%28week4%29.png)
+
+### 3. Halaman Tambah Tugas (Form)
+**Desktop**
+![Tambah Tugas Desktop](screenshoot/desktop-tambah%20%28week4%29.png)
+
+**Mobile**
+![Tambah Tugas Mobile](screenshoot/mobile-tambah%20%28week4%29.png)

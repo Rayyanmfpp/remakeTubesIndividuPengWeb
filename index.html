@@ -3,75 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TugasKu - Daftar Tugas</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>TugasKu - Manajemen Tugas Sederhana</title>
   </head>
-  <body>
-    <header>
-      <div class="container header-inner">
-        <div class="brand">
-          <img src="assets/icon.svg" alt="Ikon buku catatan aplikasi TugasKu" width="40" height="40" />
-          <div>
-            <h1>TugasKu</h1>
-            <p class="tagline">Catatan tugas harian sederhana.</p>
-          </div>
-        </div>
-        <nav aria-label="Navigasi utama">
-          <ul>
-            <li><a href="index.html" class="active">Daftar Tugas</a></li>
-            <li><a href="tambah.html">Tambah Tugas</a></li>
-            <li><a href="detail.html">Detail Tugas</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-
-    <main class="container">
-      <article>
-        <h2>Daftar Tugas Harian</h2>
-        <p>Berikut daftar tugas yang sedang dicatat.</p>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th class="center">No</th>
-                <th>Nama Tugas</th>
-                <th>Tenggat</th>
-                <th>Status</th>
-                <th class="center">Aksi</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="center">1</td>
-                <td>Beli galon</td>
-                <td>2026-12-22</td>
-                <td><span class="badge selesai">Selesai</span></td>
-                <td class="center"><a href="detail.html">Lihat Detail</a></td>
-              </tr>
-              <tr>
-                <td class="center">2</td>
-                <td>Rapihin kamar</td>
-                <td>2026-12-23</td>
-                <td><span class="badge belum">Belum Selesai</span></td>
-                <td class="center"><a href="detail.html">Lihat Detail</a></td>
-              </tr>
-              <tr>
-                <td class="center">3</td>
-                <td>Bayar wifi</td>
-                <td>2026-12-25</td>
-                <td><span class="badge belum">Belum Selesai</span></td>
-                <td class="center"><a href="detail.html">Lihat Detail</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </article>
-    </main>
-
-    <footer>
-      <p>TugasKu - 2026</p>
-    </footer>
+  <body class="bg-light">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
