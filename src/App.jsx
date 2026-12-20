@@ -7,19 +7,19 @@ import TaskList from './components/TaskList.jsx';
 const INITIAL_TASKS = [
   {
     id: 1,
-    judul: 'Menyelesaikan Tugas 6 React Dasar',
+    judul: 'Beli galon',
     tenggat: '2026-12-22',
     status: 'Selesai',
   },
   {
     id: 2,
-    judul: 'Merapikan komponen UI dengan Bootstrap',
+    judul: 'Rapihin kamar',
     tenggat: '2026-12-23',
     status: 'Belum Selesai',
   },
   {
     id: 3,
-    judul: 'Mempersiapkan presentasi progres proyek',
+    judul: 'Bayar wifi',
     tenggat: '2026-12-25',
     status: 'Belum Selesai',
   },

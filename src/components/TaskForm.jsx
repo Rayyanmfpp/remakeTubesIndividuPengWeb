@@ -35,7 +35,7 @@ export default function TaskForm({ onAddTask }) {
               id="judul"
               type="text"
               className="form-control"
-              placeholder="Contoh: Kerjakan Tugas React Dasar"
+              placeholder="Masukkan nama tugas"
               value={judul}
               onChange={(e) => setJudul(e.target.value)}
               required
