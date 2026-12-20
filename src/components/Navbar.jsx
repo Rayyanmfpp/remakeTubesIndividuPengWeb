@@ -6,7 +6,7 @@ const NAV_ITEMS = [
   { id: 'tambah', label: 'Tambah Tugas' },
 ];
 
-export default function Navbar({ activePage, onNavigate }) {
+export default function Navbar({ title = 'TugasKu', activePage, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleClick = (pageId) => {
@@ -25,7 +25,7 @@ export default function Navbar({ activePage, onNavigate }) {
             handleClick('dashboard');
           }}
         >
-          TugasKu
+          {title}
         </a>
         <button
           className="navbar-toggler"

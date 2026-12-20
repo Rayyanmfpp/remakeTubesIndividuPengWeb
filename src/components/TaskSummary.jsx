@@ -1,12 +1,8 @@
-export default function Dashboard({ tasks }) {
-  const total = tasks.length;
-  const selesai = tasks.filter((t) => t.status === 'Selesai').length;
-  const belum = total - selesai;
-
+export default function TaskSummary({ total, selesai, belumSelesai }) {
   return (
-    <div className="container py-4">
-      <h1 className="h4 mb-3">Dashboard</h1>
-      <p className="text-muted mb-4">
+    <section className="mb-4">
+      <h1 className="h4 mb-2">Dashboard TugasKu</h1>
+      <p className="text-muted mb-3">
         Ringkasan singkat daftar tugas harian pada aplikasi TugasKu.
       </p>
 
@@ -31,11 +27,11 @@ export default function Dashboard({ tasks }) {
           <div className="card">
             <div className="card-body">
               <h2 className="h6 text-muted">Belum Selesai</h2>
-              <p className="display-6 text-warning mb-0">{belum}</p>
+              <p className="display-6 text-warning mb-0">{belumSelesai}</p>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
