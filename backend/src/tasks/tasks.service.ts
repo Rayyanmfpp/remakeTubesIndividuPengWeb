@@ -1,23 +1,58 @@
-import { Injectable } from '@nestjs/common';
-import { DatabaseService } from '../database/database.service';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
 
-export interface TaskRow {
-  id: number;
+export interface CreateTaskDto {
   judul: string;
   tenggat: string;
-  status: string;
+  status?: string;
+}
+
+export interface UpdateTaskDto {
+  judul?: string;
+  tenggat?: string;
+  status?: string;
 }
 
 @Injectable()
 export class TasksService {
-  constructor(private readonly databaseService: DatabaseService) {}
+  constructor(private readonly prisma: PrismaService) {}
 
-  async findAll(): Promise<TaskRow[]> {
-    const result = await this.databaseService.query<TaskRow>(
-      `SELECT id, judul, TO_CHAR(tenggat, 'YYYY-MM-DD') AS tenggat, status
-       FROM tasks
-       ORDER BY id ASC`,
-    );
-    return result.rows;
+  findAll() {
+    return this.prisma.task.findMany({
+      orderBy: { id: 'asc' },
+    });
+  }
+
+  async findOne(id: number) {
+    const task = await this.prisma.task.findUnique({ where: { id } });
+    if (!task) {
+      throw new NotFoundException(`Task ${id} tidak ditemukan`);
+    }
+    return task;
+  }
+
+  create(data: CreateTaskDto) {
+    return this.prisma.task.create({
+      data: {
+        judul: data.judul,
+        tenggat: data.tenggat,
+        status: data.status || 'Belum Selesai',
+      },
+    });
+  }
+
+  async update(id: number, data: UpdateTaskDto) {
+    await this.findOne(id);
+    return this.prisma.task.update({
+      where: { id },
+      data,
+    });
+  }
+
+  async remove(id: number) {
+    await this.findOne(id);
+    return this.prisma.task.delete({
+      where: { id },
+    });
   }
 }

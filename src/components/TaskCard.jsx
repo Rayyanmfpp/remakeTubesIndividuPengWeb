@@ -25,7 +25,6 @@ export default function TaskCard({ task, onToggleStatus, onDeleteTask }) {
           <button
             type="button"
             className="btn btn-sm btn-outline-danger"
-            data-action="delete-task"
             onClick={() => onDeleteTask(task.id)}
           >
             Hapus
