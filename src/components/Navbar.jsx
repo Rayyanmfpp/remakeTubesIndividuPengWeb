@@ -6,7 +6,7 @@ const NAV_ITEMS = [
   { id: 'tambah', label: 'Tambah Tugas' },
 ];
 
-export default function Navbar({ title = 'TugasKu', activePage, onNavigate }) {
+export default function Navbar({ title = 'dailyTaskNote', activePage, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleClick = (pageId) => {

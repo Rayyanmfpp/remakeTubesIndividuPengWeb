@@ -1,4 +1,4 @@
-# TugasKu
+# dailyTaskNote
 
 Aplikasi catatan tugas harian sederhana menggunakan React, Bootstrap 5, NestJS, dan PostgreSQL.
 

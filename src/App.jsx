@@ -77,7 +77,7 @@ export default function App() {
 
   return (
     <div className="min-vh-100 d-flex flex-column">
-      <Navbar title="TugasKu" activePage={page} onNavigate={handleNavigate} />
+      <Navbar title="dailyTaskNote" activePage={page} onNavigate={handleNavigate} />
 
       <main className="container py-4 flex-grow-1">
         {page === 'dashboard' && (
