@@ -4,52 +4,58 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TugasKu - Tambah Tugas</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header>
-      <img src="assets/icon.svg" alt="Ikon buku catatan aplikasi TugasKu" width="40" height="40" />
-      <h1>TugasKu</h1>
-      <nav aria-label="Navigasi utama">
-        <ul>
-          <li><a href="index.html">Daftar Tugas</a></li>
-          <li><a href="tambah.html">Tambah Tugas</a></li>
-          <li><a href="detail.html">Detail Tugas</a></li>
-        </ul>
-      </nav>
+      <div class="container header-inner">
+        <div class="brand">
+          <img src="assets/icon.svg" alt="Ikon buku catatan aplikasi TugasKu" width="40" height="40" />
+          <div>
+            <h1>TugasKu</h1>
+            <p class="tagline">Catatan tugas harian sederhana.</p>
+          </div>
+        </div>
+        <nav aria-label="Navigasi utama">
+          <ul>
+            <li><a href="index.html">Daftar Tugas</a></li>
+            <li><a href="tambah.html" class="active">Tambah Tugas</a></li>
+            <li><a href="detail.html">Detail Tugas</a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
 
-    <main>
+    <main class="container">
       <article>
         <h2>Tambah Tugas</h2>
         <p>Isi form di bawah untuk mencatat tugas baru.</p>
 
         <form action="index.html" method="get">
-          <p>
-            <label for="judul">Nama Tugas:</label><br />
+          <div class="form-group">
+            <label for="judul">Nama Tugas</label>
             <input id="judul" name="judul" type="text" placeholder="Masukkan nama tugas" required />
-          </p>
+          </div>
 
-          <p>
-            <label for="tenggat">Tenggat:</label><br />
+          <div class="form-group">
+            <label for="tenggat">Tenggat</label>
             <input id="tenggat" name="tenggat" type="date" required />
-          </p>
+          </div>
 
-          <p>
-            <label for="status">Status:</label><br />
+          <div class="form-group">
+            <label for="status">Status</label>
             <select id="status" name="status">
               <option value="Belum Selesai">Belum Selesai</option>
               <option value="Selesai">Selesai</option>
             </select>
-          </p>
+          </div>
 
-          <p>
-            <label for="catatan">Catatan:</label><br />
-            <textarea id="catatan" name="catatan" rows="4" cols="40" placeholder="Catatan tambahan"></textarea>
-          </p>
+          <div class="form-group">
+            <label for="catatan">Catatan</label>
+            <textarea id="catatan" name="catatan" rows="4" placeholder="Catatan tambahan"></textarea>
+          </div>
 
-          <p>
-            <button type="submit">Simpan</button>
-          </p>
+          <button type="submit">Simpan</button>
         </form>
       </article>
     </main>
