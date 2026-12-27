@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Navbar from './components/Navbar.jsx';
 import TaskSummary from './components/TaskSummary.jsx';
 import TaskForm from './components/TaskForm.jsx';
 import TaskList from './components/TaskList.jsx';
+import { filterTasks, getTaskSummary } from './utils/taskUtils.js';
 
 const INITIAL_TASKS = [
   {
@@ -35,6 +36,8 @@ function getPageFromHash() {
 export default function App() {
   const [page, setPage] = useState(getPageFromHash);
   const [tasks, setTasks] = useState(INITIAL_TASKS);
+  const [keyword, setKeyword] = useState('');
+  const [debouncedKeyword, setDebouncedKeyword] = useState('');
 
   useEffect(() => {
     const onHashChange = () => setPage(getPageFromHash());
@@ -42,12 +45,19 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const handleNavigate = (nextPage) => {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedKeyword(keyword);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [keyword]);
+
+  const handleNavigate = useCallback((nextPage) => {
     window.location.hash = nextPage;
     setPage(nextPage);
-  };
+  }, []);
 
-  const handleAddTask = ({ judul, tenggat, status }) => {
+  const handleAddTask = useCallback(({ judul, tenggat, status }) => {
     const newTask = {
       id: Date.now(),
       judul,
@@ -55,9 +65,9 @@ export default function App() {
       status,
     };
     setTasks((prev) => [newTask, ...prev]);
-  };
+  }, []);
 
-  const handleToggleStatus = (id) => {
+  const handleToggleStatus = useCallback((id) => {
     setTasks((prev) =>
       prev.map((task) =>
         task.id === id
@@ -65,15 +75,21 @@ export default function App() {
           : task
       )
     );
-  };
+  }, []);
 
-  const handleDeleteTask = (id) => {
+  const handleDeleteTask = useCallback((id) => {
     setTasks((prev) => prev.filter((task) => task.id !== id));
-  };
+  }, []);
 
-  const total = tasks.length;
-  const selesai = tasks.filter((t) => t.status === 'Selesai').length;
-  const belumSelesai = total - selesai;
+  const { total, selesai, belumSelesai } = useMemo(
+    () => getTaskSummary(tasks),
+    [tasks]
+  );
+
+  const visibleTasks = useMemo(
+    () => filterTasks(tasks, debouncedKeyword),
+    [tasks, debouncedKeyword]
+  );
 
   return (
     <div className="min-vh-100 d-flex flex-column">
@@ -88,8 +104,18 @@ export default function App() {
                 <TaskForm onAddTask={handleAddTask} />
               </div>
               <div className="col-12 col-lg-8">
+                <div className="mb-3">
+                  <input
+                    type="search"
+                    className="form-control"
+                    placeholder="Cari tugas..."
+                    aria-label="Cari tugas"
+                    value={keyword}
+                    onChange={(e) => setKeyword(e.target.value)}
+                  />
+                </div>
                 <TaskList
-                  tasks={tasks}
+                  tasks={visibleTasks}
                   onToggleStatus={handleToggleStatus}
                   onDeleteTask={handleDeleteTask}
                 />

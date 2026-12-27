@@ -1,17 +1,22 @@
 import { useState } from 'react';
+import { validateTask } from '../utils/taskUtils.js';
 
 export default function TaskForm({ onAddTask }) {
   const [judul, setJudul] = useState('');
   const [tenggat, setTenggat] = useState('');
   const [status, setStatus] = useState('Belum Selesai');
+  const [error, setError] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const trimmedJudul = judul.trim();
-    if (!trimmedJudul || !tenggat) return;
+    const check = validateTask({ judul, tenggat });
+    if (!check.valid) {
+      setError(check.error);
+      return;
+    }
 
     onAddTask({
-      judul: trimmedJudul,
+      judul: judul.trim(),
       tenggat,
       status,
     });
@@ -19,12 +24,19 @@ export default function TaskForm({ onAddTask }) {
     setJudul('');
     setTenggat('');
     setStatus('Belum Selesai');
+    setError('');
   };
 
   return (
     <section className="card mb-4">
       <div className="card-body">
         <h2 className="h5 mb-3">Tambah Tugas Baru</h2>
+
+        {error && (
+          <div className="alert alert-danger py-2" role="alert">
+            {error}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit}>
           <div className="mb-3">

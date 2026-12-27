@@ -1,4 +1,6 @@
-export default function TaskCard({ task, onToggleStatus, onDeleteTask }) {
+import { memo } from 'react';
+
+function TaskCard({ task, onToggleStatus, onDeleteTask }) {
   const isDone = task.status === 'Selesai';
 
   return (
@@ -34,3 +36,5 @@ export default function TaskCard({ task, onToggleStatus, onDeleteTask }) {
     </div>
   );
 }
+
+export default memo(TaskCard);

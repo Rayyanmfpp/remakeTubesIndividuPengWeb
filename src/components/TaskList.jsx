@@ -1,6 +1,7 @@
+import { memo } from 'react';
 import TaskCard from './TaskCard.jsx';
 
-export default function TaskList({ tasks, onToggleStatus, onDeleteTask }) {
+function TaskList({ tasks, onToggleStatus, onDeleteTask }) {
   return (
     <section>
       <h2 className="h5 mb-3">Daftar Tugas</h2>
@@ -25,3 +26,5 @@ export default function TaskList({ tasks, onToggleStatus, onDeleteTask }) {
     </section>
   );
 }
+
+export default memo(TaskList);

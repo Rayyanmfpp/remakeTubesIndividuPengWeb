@@ -1,4 +1,6 @@
-export default function TaskSummary({ total, selesai, belumSelesai }) {
+import { memo } from 'react';
+
+function TaskSummary({ total, selesai, belumSelesai }) {
   return (
     <section className="mb-4">
       <h1 className="h4 mb-2">Dashboard</h1>
@@ -35,3 +37,5 @@ export default function TaskSummary({ total, selesai, belumSelesai }) {
     </section>
   );
 }
+
+export default memo(TaskSummary);

@@ -18,6 +18,49 @@ npm install
 npm run dev
 ```
 
+Jalankan unit test (Vitest):
+```bash
+npm test
+```
+
+## Testing & Optimisasi Performa (Week 12)
+
+### Fungsi Murni & Kontrak (`src/utils/taskUtils.js`)
+1. `validateTask({ judul, tenggat })`
+   - Seharusnya: mengembalikan `{ valid: true, error: '' }` jika judul terisi dan tenggat berformat `YYYY-MM-DD`.
+   - Tidak seharusnya: meloloskan judul kosong/spasi saja atau tenggat dengan format salah.
+2. `getTaskSummary(tasks)`
+   - Seharusnya: menghitung `total`, `selesai`, dan `belumSelesai` sesuai isi array tugas.
+   - Tidak seharusnya: error saat daftar kosong atau input bukan array (harus mengembalikan 0 semua).
+3. `filterTasks(tasks, keyword)`
+   - Seharusnya: menyaring tugas berdasarkan kata kunci tanpa membedakan huruf besar/kecil, dan mengembalikan semua data jika keyword kosong.
+   - Tidak seharusnya: error jika input `tasks` bukan array (harus mengembalikan `[]`).
+
+Unit test ditulis di `src/utils/taskUtils.test.js` dengan Vitest (9 test case, pola Arrange-Act-Assert).
+
+### Audit Lighthouse & Optimisasi
+Rekomendasi teratas sebelum optimisasi (Device: Mobile):
+1. Render-blocking requests (est. savings 220 ms)
+2. Reduce unused CSS (est. savings 28 KiB)
+3. Reduce unused JavaScript (est. savings 42 KiB) & Avoid long main-thread tasks (7 long tasks)
+
+Optimisasi yang diterapkan:
+- Mencegah re-render berlebih di React menggunakan `React.memo` (`TaskSummary`, `TaskCard`, `TaskList`), `useMemo`, dan `useCallback` di `src/App.jsx`.
+- Debouncing 300ms pada input pencarian tugas agar `filterTasks` tidak dijalankan setiap ketikan.
+- Membuang CSS Bootstrap yang tidak terpakai saat build lewat PurgeCSS di `vite.config.js` (ukuran CSS turun dari 231.39 kB menjadi 25.09 kB), plus menambah `<meta name="description">` dan favicon SVG di `index.html`.
+
+Perbandingan hasil Lighthouse (Mobile):
+| Metrik | Sebelum | Sesudah |
+| --- | --- | --- |
+| Performance | 92 | 100 |
+| Accessibility | 100 | 100 |
+| Best Practices | 96 | 100 |
+| SEO | 82 | 91 |
+| FCP / LCP / Speed Index | 0.9 s | 0.8 s |
+| Total Blocking Time | 340 ms | 70 ms |
+
+Dampak perubahan: pemangkasan CSS tidak terpakai mempercepat proses download dan parsing CSS awal sehingga FCP/LCP membaik dan peringatan unused CSS hilang, sementara memoization + debouncing mengurangi beban kerja main-thread saat render dan mengetik sehingga Total Blocking Time turun dari 340 ms menjadi 70 ms.
+
 ## Backend (NestJS + Prisma + PostgreSQL)
 Folder `backend/` berisi REST API menggunakan NestJS dan Prisma ORM yang terhubung ke PostgreSQL lokal (`dailyTaskNote_db`).
 
@@ -49,6 +92,15 @@ npm run start:dev
 Bootstrap dipakai karena sudah ada grid (`container`, `row`, `col`) dan komponen standar seperti navbar, card, form, dan table, jadi lebih cepat bikin tampilan responsif untuk aplikasi catatan sederhana.
 
 ## Screenshot
+
+### Week 12
+![Hasil Vitest](screenshoot/test-vitest%20%28week12%29.png)
+![Lighthouse Sebelum](screenshoot/lighthouse-sebelum%20%28week12%29.png)
+![Lighthouse Sebelum Rekomendasi](screenshoot/lighthouse-sebelum-rekomendasi%20%28week12%29.png)
+![Lighthouse Sesudah](screenshoot/lighthouse-sesudah%20%28week12%29.png)
+![Lighthouse Sesudah Rekomendasi](screenshoot/lighthouse-sesudah-rekomendasi%20%28week12%29.png)
+![Desktop Week 12](screenshoot/desktop%20%28week12%29.png)
+![Mobile Week 12](screenshoot/mobile%20%28week12%29.png)
 
 ### Week 10
 ![Prisma Migrate](screenshoot/migrate%20%28week10%29.png)
