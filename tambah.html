@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TugasKu - Tambah Tugas</title>
+  </head>
+  <body>
+    <header>
+      <img src="assets/icon.svg" alt="Ikon buku catatan aplikasi TugasKu" width="40" height="40" />
+      <h1>TugasKu</h1>
+      <nav aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html">Daftar Tugas</a></li>
+          <li><a href="tambah.html">Tambah Tugas</a></li>
+          <li><a href="detail.html">Detail Tugas</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <article>
+        <h2>Tambah Tugas</h2>
+        <p>Isi form di bawah untuk mencatat tugas baru.</p>
+
+        <form action="index.html" method="get">
+          <p>
+            <label for="judul">Nama Tugas:</label><br />
+            <input id="judul" name="judul" type="text" placeholder="Masukkan nama tugas" required />
+          </p>
+
+          <p>
+            <label for="tenggat">Tenggat:</label><br />
+            <input id="tenggat" name="tenggat" type="date" required />
+          </p>
+
+          <p>
+            <label for="status">Status:</label><br />
+            <select id="status" name="status">
+              <option value="Belum Selesai">Belum Selesai</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="catatan">Catatan:</label><br />
+            <textarea id="catatan" name="catatan" rows="4" cols="40" placeholder="Catatan tambahan"></textarea>
+          </p>
+
+          <p>
+            <button type="submit">Simpan</button>
+          </p>
+        </form>
+      </article>
+    </main>
+
+    <footer>
+      <p>TugasKu - 2026</p>
+    </footer>
+  </body>
+</html>
