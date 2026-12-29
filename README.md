@@ -23,6 +23,16 @@ Jalankan unit test (Vitest):
 npm test
 ```
 
+## Integrasi AI API (Week 13)
+Endpoint baru di backend:
+- `POST /auth/login` : login sederhana (`user` / `123456`) untuk mendapatkan Bearer token
+- `POST /ai/parse-task` : diproteksi `AuthGuard`, memvalidasi input (`validateParseTaskInput`), memanggil Gemini API memakai `GEMINI_API_KEY` dari `backend/.env`, lalu menormalisasi output lewat `normalizeTaskDraft()` (`judul`, `tenggat`, `status`).
+
+Alur fitur AI (human-in-the-loop):
+`Frontend (React) -> Backend (NestJS + AuthGuard) -> Gemini API -> Backend (normalizeTaskDraft) -> Frontend (draf form)`
+
+Hasil AI hanya mengisi form sebagai draf. Data baru disimpan ke PostgreSQL (`POST /tasks`) setelah pengguna menekan tombol **Tambah**.
+
 ## Testing & Optimisasi Performa (Week 12)
 
 ### Fungsi Murni & Kontrak (`src/utils/taskUtils.js`)
@@ -92,6 +102,12 @@ npm run start:dev
 Bootstrap dipakai karena sudah ada grid (`container`, `row`, `col`) dan komponen standar seperti navbar, card, form, dan table, jadi lebih cepat bikin tampilan responsif untuk aplikasi catatan sederhana.
 
 ## Screenshot
+
+### Week 13
+![Draf AI Human in the Loop](screenshoot/ai-draf%20%28week13%29.png)
+![Simpan Draf AI ke Database](screenshoot/ai-simpan%20%28week13%29.png)
+![Uji Prompt Injection](screenshoot/ai-injection%20%28week13%29.png)
+![Uji Error API Key Rusak](screenshoot/ai-error-apikey%20%28week13%29.png)
 
 ### Week 12
 ![Hasil Vitest](screenshoot/test-vitest%20%28week12%29.png)

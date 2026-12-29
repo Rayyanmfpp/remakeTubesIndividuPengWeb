@@ -21,6 +21,8 @@ export default defineConfig(({ command }) => ({
                   'text-bg-warning',
                   'alert-danger',
                   'alert-secondary',
+                  'alert-info',
+                  'alert-warning',
                 ],
               }),
             ]
